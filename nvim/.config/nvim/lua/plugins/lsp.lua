@@ -77,7 +77,11 @@ return {
             require("mason").setup()
 
             require("mason-lspconfig").setup({
-                automatic_enable = true,
+                automatic_enable = {
+                    exclude = {
+                        "stylua"
+                    }
+                },
                 handlers = {
                     function(server_name)
                         lspconfig[server_name].setup()

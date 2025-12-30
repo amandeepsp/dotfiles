@@ -16,3 +16,10 @@ vim.api.nvim_create_user_command("FormatEnable", function()
 end, {
     desc = "Re-enable autoformat-on-save",
 })
+
+vim.api.nvim_create_user_command("InlayToggle", function()
+    local on = vim.lsp.inlay_hint.is_enabled({ bufnr = 0 })
+    vim.lsp.inlay_hint.enable(not on, { bufnr = 0 })
+end, {
+    desc = "Toggle LSP Inlay Hints",
+})

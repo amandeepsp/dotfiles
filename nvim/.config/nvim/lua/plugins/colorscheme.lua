@@ -4,7 +4,7 @@ return {
         lazy = false,
         priority = 1000,
         config = function()
-            vim.cmd("colorscheme kanagawa-dragon")
+            --vim.cmd("colorscheme kanagawa-dragon")
         end,
     },
     {
@@ -22,6 +22,14 @@ return {
         priority = 1002,
         config = function()
             --vim.cmd("colorscheme tokyonight")
+        end,
+    },
+    {
+        "vague-theme/vague.nvim",
+        lazy = false,
+        priority = 1003,
+        config = function()
+            vim.cmd("colorscheme vague")
         end,
     },
 }
