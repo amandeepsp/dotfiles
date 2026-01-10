@@ -17,9 +17,19 @@ end, {
     desc = "Re-enable autoformat-on-save",
 })
 
+vim.api.nvim_create_user_command("Format", function(args)
+    local range = nil
+    if args.count ~= -1 then
+        local end_line = vim.api.nvim_buf_get_lines(0, args.line2 - 1, args.line2, true)[1]
+        range = {
+            start = { args.line1, 0 },
+            ["end"] = { args.line2, end_line:len() },
+        }
+    end
+    require("conform").format({ async = true, lsp_format = "fallback", range = range })
+end, { range = true })
+
 vim.api.nvim_create_user_command("InlayToggle", function()
     local on = vim.lsp.inlay_hint.is_enabled({ bufnr = 0 })
     vim.lsp.inlay_hint.enable(not on, { bufnr = 0 })
-end, {
-    desc = "Toggle LSP Inlay Hints",
-})
+end, { desc = "Toggle LSP Inlay Hints" })

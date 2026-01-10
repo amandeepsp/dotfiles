@@ -3,8 +3,8 @@
 # available themes: ghostty +list-themes
 shell-integration = zsh
 
-font-family = "Iosevka Term Extended"
-font-size = 13
+font-family = "Iosevka Term Semibold Extended"
+font-size = 10
 font-thicken = true
 font-feature = -calt, -liga, -dlig
 bold-is-bright = true
@@ -57,4 +57,3 @@ keybind = ctrl+a>Q=close_tab
 
 keybind = ctrl+shift+i=inspector:toggle
 keybind = unconsumed:ctrl+a>r=reload_config
-keybind = shift+enter=text:\x1b\r
