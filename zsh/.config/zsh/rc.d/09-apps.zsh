@@ -12,7 +12,7 @@ load_nvm() {
     fi
 }
 
-lazyload nvm node npm yarm npx -- load_nvm
+lazyload nvm node npm yarn npx -- load_nvm
 
 load_pyenv() {
     export PYENV_ROOT="${PYENV_ROOT:=${HOME}/.pyenv}"
@@ -39,3 +39,18 @@ load_jenv() {
 }
 
 lazyload jenv java mvn -- load_jenv
+
+load_rust() {
+    export RUSTUP_HOME="${RUSTUP_HOME:=${HOME}/.rustup}"
+    export CARGO_HOME="${CARGO_HOME:=${HOME}/.cargo}"
+    [[ -f "$CARGO_HOME/env" ]] && . "$CARGO_HOME/env"
+}
+
+lazyload rustup cargo rustc -- load_rust
+
+load_bun() {
+    export BUN_INSTALL="${BUN_INSTALL:=${HOME}/.bun}"
+    path=("$BUN_INSTALL/bin" $path)
+}
+
+lazyload bun bunx -- load_bun

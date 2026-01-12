@@ -1,0 +1,30 @@
+#!/usr/bin/env python3
+import shutil
+import subprocess
+import sys
+from datetime import datetime
+
+def notify(title, description):
+    if shutil.which('notify-send'):
+        subprocess.run(['notify-send', '--expire-time=5000', title, description])
+        return
+
+    if shutil.which('osascript'):
+        import json
+        js = f"""
+        var app = Application.currentApplication()
+        app.includeStandardAdditions = true
+        app.displayNotification({json.dumps(description)}, {{
+            withTitle: {json.dumps(title)},
+        }})
+        """
+        subprocess.run(['osascript', '-l', 'JavaScript', '-e', js])
+        return
+
+    print("can't send notifications", file=sys.stderr)
+    sys.exit(1)
+
+if __name__ == '__main__':
+    title = sys.argv[1] if len(sys.argv) > 1 else "Notification"
+    description = sys.argv[2] if len(sys.argv) > 2 else datetime.now().isoformat()
+    notify(title, description)

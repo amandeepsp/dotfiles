@@ -17,9 +17,9 @@ return {
     },
     {
         "folke/trouble.nvim",
-        cmd = { "TroubleToggle", "Trouble" },
+        cmd = { "Trouble" },
         dependencies = { "nvim-tree/nvim-web-devicons" },
-        opts = { use_diagnostics_signs = true },
+        opts = {},
         keys = {
             {
                 "<leader>xd",

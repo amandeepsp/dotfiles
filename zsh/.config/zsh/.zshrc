@@ -1,6 +1,8 @@
 #!/bin/zsh
 
-zmodload zsh/zprof
+# Uncomment to profile startup time (run `zprof` after shell loads)
+# zmodload zsh/zprof
+
 # Zsh Config is based on https://github.com/marlonrichert/zsh-launchpad/
 
 () {

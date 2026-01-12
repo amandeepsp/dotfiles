@@ -11,7 +11,7 @@
 setopt EXTENDED_GLOB
 
 # Tell zsh where to store history.
-HISTFILE=${ZCACHEDIR}/zsh/history
+HISTFILE=${ZCACHEDIR}/history
 
 # Just in case: If the parent directory doesn't exist, create it.
 [[ -d $HISTFILE:h ]] ||
@@ -28,6 +28,12 @@ setopt HIST_FCNTL_LOCK
 
 # Keep only the most recent copy of each duplicate entry in history.
 setopt HIST_IGNORE_ALL_DUPS
+
+# Don't save commands that start with a space.
+setopt HIST_IGNORE_SPACE
+
+# Remove extra blanks from each command added to history.
+setopt HIST_REDUCE_BLANKS
 
 # Auto-sync history between concurrent sessions.
 setopt SHARE_HISTORY

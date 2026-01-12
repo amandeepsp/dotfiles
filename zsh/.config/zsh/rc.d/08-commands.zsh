@@ -50,12 +50,21 @@ alias -s {log,out}='tail -F'
 # Use `< file` to quickly view the contents of any text file.
 READNULLCMD=$PAGER # Set the program to use for this.
 
+# fzf integration (Ctrl+R history, Ctrl+T file finder, Alt+C cd)
+if command -v fzf &>/dev/null; then
+	source <(fzf --zsh)
+fi
+
+# macOS-specific integrations
 if [[ $(uname) == "Darwin" ]]; then
-	test -e ~/.fzf.zsh && source ~/.fzf.zsh
 	test -e "${ZDOTDIR}/.iterm2_shell_integration.zsh" && source "${ZDOTDIR}/.iterm2_shell_integration.zsh"
 fi
 
 alias ll='ls -alh'
+
+mkcd() { mkdir -p "$1" && cd "$1" }
+mksh() { touch "$1" && chmod a+x "$1" }
+alias reload='exec zsh'
 
 if [ -x "$(command -v nvim)" ]; then
 	alias vim='nvim'

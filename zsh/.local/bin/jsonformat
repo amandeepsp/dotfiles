@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -e
+set -u
+set -o pipefail
+
+if hash jq 2>/dev/null; then
+  jq
+else
+  cat
+fi

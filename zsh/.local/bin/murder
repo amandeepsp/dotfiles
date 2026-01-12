@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+import subprocess
+import sys
+import time
+
+SIGNALS = [
+    (15, 3),  # SIGTERM
+    (2, 3),   # SIGINT
+    (1, 4),   # SIGHUP
+    (9, 0),   # SIGKILL
+]
+
+def is_running(pid):
+    result = subprocess.run(['ps', '-p', str(pid)], capture_output=True)
+    return len(result.stdout.decode().strip().split('\n')) == 2
+
+def kill(pid, code):
+    subprocess.run(['kill', f'-{code}', str(pid)], capture_output=True)
+
+def go_ahead():
+    try:
+        return input().strip().lower() in ('y', 'yes', 'yas')
+    except EOFError:
+        return False
+
+def murder_pid(pid):
+    for code, wait in SIGNALS:
+        if not is_running(pid):
+            break
+        kill(pid, code)
+        time.sleep(0.5)
+        if is_running(pid):
+            time.sleep(wait)
+
+def murder_names(name):
+    while True:
+        should_loop = False
+        result = subprocess.run(
+            f"ps -eo 'pid command' | grep -Fiw '{name}' | grep -Fv grep",
+            shell=True, capture_output=True, text=True
+        )
+        for line in result.stdout.strip().split('\n'):
+            if not line:
+                continue
+            parts = line.split(None, 1)
+            if len(parts) < 2:
+                continue
+            pid, fullname = parts
+            if int(pid) == subprocess.os.getpid():
+                continue
+            print(f"murder {fullname} (pid {pid})? ", end='', flush=True)
+            if go_ahead():
+                murder_pid(pid)
+                should_loop = True
+                break
+        if not should_loop:
+            break
+
+def murder_port(arg):
+    while True:
+        should_loop = False
+        result = subprocess.run(['lsof', '-i', arg], capture_output=True, text=True)
+        lines = result.stdout.strip().split('\n')[1:]
+        for line in lines:
+            if not line:
+                continue
+            pid = line.split(None, 3)[1]
+            ps_result = subprocess.run(
+                ['ps', '-o', 'command=', '-p', pid],
+                capture_output=True, text=True
+            )
+            fullname = ps_result.stdout.strip()
+            print(f"murder {fullname} (pid {pid})? ", end='', flush=True)
+            if go_ahead():
+                murder_pid(pid)
+                should_loop = True
+                break
+        if not should_loop:
+            break
+
+def murder(arg):
+    is_pid = arg.isdigit()
+    is_port = arg.startswith(':') and arg[1:].isdigit()
+
+    if is_pid:
+        murder_pid(arg)
+    elif is_port:
+        murder_port(arg)
+    else:
+        murder_names(arg)
+
+if __name__ == '__main__':
+    if len(sys.argv) < 2:
+        print('usage:')
+        print('murder 123    # kill by pid')
+        print('murder ruby   # kill by process name')
+        print('murder :3000  # kill by port')
+        sys.exit(1)
+    else:
+        for arg in sys.argv[1:]:
+            murder(arg)

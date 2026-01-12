@@ -6,12 +6,14 @@
 # For more info on each plugin, visit its repo at github.com/<plugin>
 # -a sets the variable's type to array.
 local -a plugins=(
-	zsh-users/zsh-autosuggestions     # Inline suggestions
-	zsh-users/zsh-syntax-highlighting # Command-line syntax highlighting
-	marlonrichert/zsh-autocomplete    # Real-time type-ahead completion
-	marlonrichert/zsh-edit            # Better keyboard shortcuts
-	marlonrichert/zcolors             # Colors for completions and Git
-	qoomon/zsh-lazyload               # Load scripts on demand
+	zsh-users/zsh-autosuggestions            # Inline suggestions
+	zsh-users/zsh-syntax-highlighting        # Command-line syntax highlighting
+	zsh-users/zsh-history-substring-search   # History search with up/down arrows
+	marlonrichert/zsh-autocomplete           # Real-time type-ahead completion
+	marlonrichert/zsh-edit                   # Better keyboard shortcuts
+	marlonrichert/zcolors                    # Colors for completions and Git
+	qoomon/zsh-lazyload                      # Load scripts on demand
+	agkozak/zsh-z                            # Jump to frecent directories
 )
 
 # The Zsh Autocomplete plugin sends *a lot* of characters to your terminal.
