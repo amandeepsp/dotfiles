@@ -24,18 +24,10 @@ fpath=(
     ~/.local/share/zsh/site-functions
 )
 
-if command -v brew > /dev/null; then
-  # `znap eval <name> '<command>'` is like `eval "$( <command> )"` but with
-  # caching and compilation of <command>'s output, making it 10 times faster.
-  znap eval brew-shellenv 'brew shellenv'
-
-  # Add dirs containing completion functions to your $fpath and they will be
-  # picked up automatically when the completion system is initialized.
-  # Here, we add it to the end of $fpath, so that we use brew's completions
-  # only for those commands that zsh doesn't already know how to complete.
-  fpath+=(
-      $HOMEBREW_PREFIX/share/zsh/site-functions
-  )
+# Homebrew setup (macOS) - must use full path since brew isn't in PATH yet
+if [[ "$(uname)" == "Darwin" && -x /opt/homebrew/bin/brew ]]; then
+  znap eval brew-shellenv '/opt/homebrew/bin/brew shellenv'
+  fpath+=($HOMEBREW_PREFIX/share/zsh/site-functions)
 fi
 
 if [ -x "$(command -v nvim)" ]; then

@@ -54,3 +54,14 @@ load_bun() {
 }
 
 lazyload bun bunx -- load_bun
+
+# direnv - per-directory environment variables
+if command -v direnv &>/dev/null; then
+    eval "$(direnv hook zsh)"
+fi
+
+# tmux auto-start - attach to existing session or create new one
+# Only runs in interactive shells and when not already in tmux
+if [[ -z "$TMUX" && $- == *i* ]] && command -v tmux &>/dev/null; then
+    exec tmux new-session -A -s main
+fi

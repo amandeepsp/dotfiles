@@ -1,6 +1,7 @@
-local hs = require("hs")
+local M = {}
 
-M = {}
+-- Hyper key - used across all modules
+M.hyper = { "ctrl", "alt" }
 
 M.currentSelection = function()
 	local element = hs.uielement.focusedElement()

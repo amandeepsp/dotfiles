@@ -12,6 +12,11 @@
 # Enable the use of Ctrl-Q and Ctrl-S for keyboard shortcuts.
 unsetopt FLOW_CONTROL
 
+# Alt-E: Edit the current command line in $EDITOR.
+autoload -Uz edit-command-line
+zle -N edit-command-line
+bindkey '^[e' edit-command-line
+
 # Alt-Q
 # - On the main prompt: Push aside your current command line, so you can type a
 #   new one. The old command line is re-inserted when you press Alt-G or

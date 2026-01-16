@@ -1,5 +1,4 @@
 local commons = require("commons")
-local hs = require("hs")
 local jira_base = os.getenv("JIRA_BASE")
 
 local function jiraToLink()
