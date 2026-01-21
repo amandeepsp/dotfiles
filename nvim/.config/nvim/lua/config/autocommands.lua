@@ -77,3 +77,18 @@ vim.api.nvim_create_autocmd("QuickFixCmdPost", {
     pattern = { "[^l]*" },
     command = "cwindow",
 })
+
+-- Change cwd when opening a directory (makes telescope use correct dir)
+vim.api.nvim_create_autocmd("BufEnter", {
+    group = augroup("cd_to_dir"),
+    pattern = "oil://*",
+    callback = function()
+        local oil_ok, oil = pcall(require, "oil")
+        if oil_ok then
+            local dir = oil.get_current_dir()
+            if dir then
+                vim.cmd.cd(dir)
+            end
+        end
+    end,
+})

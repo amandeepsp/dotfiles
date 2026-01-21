@@ -1,5 +1,6 @@
 local commons = require("commons")
 local jira_base = os.getenv("JIRA_BASE")
+local hyper = commons.hyper
 
 local function jiraToLink()
 	-- Convert current jira id selection to Jira link
@@ -9,4 +10,4 @@ local function jiraToLink()
 	hs.eventtap.keyStroke({ "cmd" }, "v")
 end
 
-hs.hotkey.bind({ "cmd", "alt" }, "j", jiraToLink)
+hs.hotkey.bind(hyper, "j", jiraToLink)

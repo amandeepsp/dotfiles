@@ -41,29 +41,29 @@ cursor-color = c8c093
 selection-background = 2d4f67
 selection-foreground = c8c093
 
-# Keymaps - using ctrl+g prefix (ctrl+a is tmux prefix)
+# Keymaps - using ctrl+space prefix (ctrl+a is tmux prefix)
 
 # Quick terminal (macOS global hotkey)
 keybind = global:cmd+grave_accent=toggle_quick_terminal
 
-# Ghostty splits and tabs (ctrl+g prefix)
-keybind = ctrl+g>n=new_tab
-keybind = ctrl+g>t=new_tab
-keybind = ctrl+g>\=new_split:right
-keybind = ctrl+g>-=new_split:down
-keybind = ctrl+g>h=goto_split:left
-keybind = ctrl+g>l=goto_split:right
-keybind = ctrl+g>j=goto_split:bottom
-keybind = ctrl+g>k=goto_split:top
-keybind = ctrl+g>q=close_surface
-keybind = ctrl+g>z=toggle_split_zoom
-keybind = ctrl+g>[=previous_tab
-keybind = ctrl+g>]=next_tab
-keybind = ctrl+g>Q=close_tab
+# Ghostty splits and tabs (ctrl+space prefix)
+keybind = ctrl+space>n=new_tab
+keybind = ctrl+space>t=new_tab
+keybind = ctrl+space>\=new_split:right
+keybind = ctrl+space>-=new_split:down
+keybind = ctrl+space>h=goto_split:left
+keybind = ctrl+space>l=goto_split:right
+keybind = ctrl+space>j=goto_split:bottom
+keybind = ctrl+space>k=goto_split:top
+keybind = ctrl+space>q=close_surface
+keybind = ctrl+space>z=toggle_split_zoom
+keybind = ctrl+space>[=previous_tab
+keybind = ctrl+space>]=next_tab
+keybind = ctrl+space>Q=close_tab
 
 # Ghostty-specific
 keybind = ctrl+shift+i=inspector:toggle
-keybind = ctrl+g>r=reload_config
+keybind = ctrl+space>r=reload_config
 
 # Copy/paste
 # macOS: cmd+c/v handled natively

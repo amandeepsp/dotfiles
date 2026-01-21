@@ -8,7 +8,7 @@ local appBindings = {
 	b = "Google Chrome", -- Browser
 	s = "Slack",
 	e = "Finder", -- Explorer
-	v = "Visual Studio Code",
+	v = "Cursor",
 }
 
 for key, app in pairs(appBindings) do
