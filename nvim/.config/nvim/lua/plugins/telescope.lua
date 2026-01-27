@@ -94,7 +94,7 @@ return {
         vim.keymap.set("n", "<leader>ss", telescope_builtins.builtin, { desc = "[S]earch [S]elect Telescope" })
         vim.keymap.set("n", "<leader>gf", telescope_builtins.git_files, { desc = "Search [G]it [F]iles" })
         vim.keymap.set("n", "<leader>sf", function()
-            telescope_builtins.find_files({ hidden = true })
+            telescope_builtins.find_files({ hidden = true, cwd = find_git_root() })
         end, { desc = "[S]earch [F]iles" })
         vim.keymap.set("n", "<leader>sh", telescope_builtins.help_tags, { desc = "[S]earch [H]elp" })
         vim.keymap.set("n", "<leader>sw", telescope_builtins.grep_string, { desc = "[S]earch current [W]ord" })

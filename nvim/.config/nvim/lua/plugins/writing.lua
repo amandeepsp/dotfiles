@@ -45,22 +45,14 @@ return {
     -- Pencil - better prose/paragraph handling
     {
         "preservim/vim-pencil",
-        ft = { "markdown", "text", "tex" },
+        cmd = { "Pencil", "PencilOff", "PencilSoft", "PencilHard", "PencilToggle" },
         init = function()
             vim.g["pencil#wrapModeDefault"] = "soft"
             vim.g["pencil#autoformat"] = 1
         end,
-        config = function()
-            vim.api.nvim_create_autocmd("FileType", {
-                pattern = { "markdown", "text" },
-                callback = function()
-                    vim.cmd("PencilSoft")
-                end,
-            })
-        end,
     },
 
-    -- Auto-save for writing
+    -- Auto-save
     {
         "okuuva/auto-save.nvim",
         event = { "InsertLeave", "TextChanged" },
