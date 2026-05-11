@@ -70,3 +70,5 @@ if [ -x "$(command -v nvim)" ]; then
 	alias vim='nvim'
 fi
 
+alias nproc="sysctl -n hw.physicalcpu"
+

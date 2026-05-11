@@ -1,0 +1,10 @@
+{
+  "theme": "kanagawa",
+  "lastChangelogVersion": "0.70.2",
+  "defaultProvider": "opencode-go",
+  "defaultModel": "kimi-k2.6",
+  "packages": [
+    "npm:pi-subagents",
+    "npm:pi-markdown-preview"
+  ]
+}

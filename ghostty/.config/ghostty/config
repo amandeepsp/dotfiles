@@ -5,7 +5,7 @@ shell-integration = zsh
 
 # tmux auto-start handled by zsh plugin
 
-font-family = "Iosevka Term Semibold Extended"
+font-family = "Source Code Pro"
 font-size = 13
 font-thicken = true
 font-feature = -calt, -liga, -dlig
