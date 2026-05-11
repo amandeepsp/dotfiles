@@ -1,0 +1,10 @@
+{
+  "name": "amandeeps-pi-config",
+  "version": "1.0.0",
+  "dependencies": {
+    "@mozilla/readability": "^0.6.0",
+    "diff": "^8.0.2",
+    "linkedom": "^0.18.12",
+    "turndown": "^7.2.4"
+  }
+}

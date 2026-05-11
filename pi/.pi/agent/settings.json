@@ -1,10 +1,31 @@
 {
   "theme": "kanagawa",
-  "lastChangelogVersion": "0.70.2",
-  "defaultProvider": "opencode-go",
-  "defaultModel": "kimi-k2.6",
+  "lastChangelogVersion": "0.73.0",
+  "defaultProvider": "opencode",
+  "defaultModel": "big-pickle",
   "packages": [
     "npm:pi-subagents",
     "npm:pi-markdown-preview"
-  ]
+  ],
+  "defaultThinkingLevel": "high",
+  "editorPaddingX": 0,
+  "hideThinkingBlock": false,
+  "enableInstallTelemetry": false,
+  "doubleEscapeAction": "tree",
+  "subagents": {
+    "agentOverrides": {
+      "researcher": {
+        "model": "opencode-go/kimi-k2.6"
+      }
+    }
+  },
+  "compaction": {
+    "enabled": true
+  },
+  "transport": "auto",
+  "quietStartup": false,
+  "treeFilterMode": "default",
+  "warnings": {
+    "anthropicExtraUsage": true
+  }
 }
