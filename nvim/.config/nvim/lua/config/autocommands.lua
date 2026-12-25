@@ -96,7 +96,8 @@ vim.api.nvim_create_autocmd("BufEnter", {
         if oil_ok then
             local dir = oil.get_current_dir()
             if dir then
-                vim.cmd.cd(dir)
+                -- Not vim.cmd.cd: it expands backticks and "%" in folder names.
+                vim.api.nvim_set_current_dir(dir)
             end
         end
     end,
