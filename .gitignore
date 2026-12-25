@@ -1,9 +1,10 @@
 *.log
 *.zwc
-.config/tmux/plugins
-.iterm2*
-.zsh_sessions
-*work*
-*personal*
+*.bak
 *.orig
 *.zcompdump
+.iterm2*
+.zsh_sessions
+
+# Holds work credentials; never commit.
+/zsh/.config/zsh/rc.d/10-work.zsh
