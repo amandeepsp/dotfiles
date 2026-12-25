@@ -19,7 +19,6 @@ return {
             plugins = {
                 twilight = { enabled = true },
                 gitsigns = { enabled = false },
-                tmux = { enabled = true },
             },
             on_open = function()
                 vim.opt.wrap = true

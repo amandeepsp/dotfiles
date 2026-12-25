@@ -3,8 +3,6 @@
 # available themes: ghostty +list-themes
 shell-integration = zsh
 
-# tmux auto-start handled by zsh plugin
-
 font-family = "Source Code Pro"
 font-size = 13
 font-thicken = true
@@ -41,7 +39,7 @@ cursor-color = c8c093
 selection-background = 2d4f67
 selection-foreground = c8c093
 
-# Keymaps - using ctrl+space prefix (ctrl+a is tmux prefix)
+# Keymaps - using ctrl+space prefix
 
 # Quick terminal (macOS global hotkey)
 keybind = global:cmd+grave_accent=toggle_quick_terminal
