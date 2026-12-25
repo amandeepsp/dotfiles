@@ -19,6 +19,11 @@ local function on_lsp_attach(event)
         return
     end
 
+    if client.name == "ruff" then
+        -- Let ty handle hover documentation instead of ruff.
+        capabilities.hoverProvider = false
+    end
+
     if capabilities.definitionProvider then
         nmap("gd", telescope_builtin.lsp_definitions, "[G]oto [D]efinition")
     end
@@ -59,7 +64,7 @@ local function on_lsp_attach(event)
 
     if client:supports_method(vim.lsp.protocol.Methods.textDocument_inlayHint, event.buf) then
         nmap("<leader>th", function()
-            vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = event.buf }))
+            vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = event.buf }), { bufnr = event.buf })
         end, "[T]oggle Inlay [h]ints")
     end
 end
@@ -71,25 +76,26 @@ return {
         dependencies = {
             "mason-org/mason.nvim",
             "mason-org/mason-lspconfig.nvim",
+            "saghen/blink.cmp",
         },
         config = function()
-            local lspconfig = require("lspconfig")
             require("mason").setup()
-
-            require("mason-lspconfig").setup({
-                automatic_enable = {
-                    exclude = { "stylua" },
-                },
-                handlers = {
-                    function(server_name)
-                        lspconfig[server_name].setup()
-                    end,
-                },
+            vim.lsp.config("*", {
+                capabilities = require("blink.cmp").get_lsp_capabilities(),
             })
 
             vim.api.nvim_create_autocmd("LspAttach", {
                 group = vim.api.nvim_create_augroup("nvim-lsp-attach", { clear = true }),
                 callback = on_lsp_attach,
+            })
+
+            -- Mason v2 enables installed servers through Neovim's native LSP API.
+            require("mason-lspconfig").setup({
+                ensure_installed = { "ty", "ruff" },
+                automatic_enable = {
+                    -- Exclude pyright/basedpyright so they don't conflict with ty.
+                    exclude = { "pyright", "basedpyright" },
+                },
             })
         end,
     },

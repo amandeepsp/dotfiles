@@ -12,14 +12,23 @@ vim.api.nvim_create_autocmd({ "FocusGained", "TermClose", "TermLeave" }, {
 vim.api.nvim_create_autocmd({ "BufWritePre" }, {
     group = augroup("remove_trailing_whitespace"),
     pattern = "*",
-    command = "%s/\\s\\+$//e",
+    callback = function(event)
+        if not vim.bo[event.buf].modifiable or vim.bo[event.buf].buftype ~= "" then
+            return
+        end
+        vim.api.nvim_buf_call(event.buf, function()
+            local view = vim.fn.winsaveview()
+            vim.cmd([[silent keepjumps keeppatterns %s/\s\+$//e]])
+            vim.fn.winrestview(view)
+        end)
+    end,
 })
 
 -- Highlight on yank
 vim.api.nvim_create_autocmd("TextYankPost", {
     group = augroup("highlight_yank"),
     callback = function()
-        vim.highlight.on_yank()
+        vim.hl.on_yank()
     end,
 })
 

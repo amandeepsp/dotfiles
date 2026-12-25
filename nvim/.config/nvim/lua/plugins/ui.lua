@@ -1,17 +1,17 @@
 return {
     {
-        "echasnovski/mini.statusline",
+        "nvim-mini/mini.statusline",
         version = "*",
         dependencies = {
-            "echasnovski/mini.icons",
+            "nvim-mini/mini.icons",
         },
         opts = {},
     },
     {
-        "echasnovski/mini.tabline",
+        "nvim-mini/mini.tabline",
         version = "*",
         dependencies = {
-            "echasnovski/mini.icons",
+            "nvim-mini/mini.icons",
         },
         opts = {},
     },

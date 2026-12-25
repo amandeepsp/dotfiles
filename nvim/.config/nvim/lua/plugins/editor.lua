@@ -1,17 +1,17 @@
 return {
     { "tpope/vim-sleuth" },
     {
-        "echasnovski/mini.pairs",
+        "nvim-mini/mini.pairs",
         event = "VeryLazy",
         opts = {},
     },
     {
-        "echasnovski/mini.surround",
+        "nvim-mini/mini.surround",
         event = "VeryLazy",
         opts = {},
     },
     {
-        "echasnovski/mini.comment",
+        "nvim-mini/mini.comment",
         event = "VeryLazy",
         opts = {},
     },

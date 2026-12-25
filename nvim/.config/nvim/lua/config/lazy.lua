@@ -1,6 +1,6 @@
 -- install lazy.nvim
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
-if not vim.loop.fs_stat(lazypath) then
+if not vim.uv.fs_stat(lazypath) then
     vim.fn.system({
         "git",
         "clone",
@@ -13,4 +13,7 @@ end
 vim.opt.rtp:prepend(lazypath)
 
 -- load plugins
-require("lazy").setup("plugins")
+require("lazy").setup("plugins", {
+    -- None of these plugins use LuaRocks; avoid unnecessary hererocks setup.
+    rocks = { enabled = false },
+})

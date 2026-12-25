@@ -1,5 +1,5 @@
 local linters_by_filetypes = {
-    python = { "ruff" },
+    -- Python linting is handled live by the ruff LSP server.
     javascript = { "eslint_d" },
     typescript = { "eslint_d" },
     yaml = { "yamllint" },
@@ -23,7 +23,17 @@ local function try_lint()
         if not linter then
             vim.notify("Linter " .. name .. " does not exist", vim.log.levels.WARN)
         end
-        return linter and not (type(linter) == "table" and linter.condition and not linter.condition(ctx))
+        if not linter then
+            return false
+        end
+        if type(linter) == "function" then
+            linter = linter()
+        end
+        if linter.condition and not linter.condition(ctx) then
+            return false
+        end
+        local cmd = type(linter.cmd) == "function" and linter.cmd() or linter.cmd
+        return vim.fn.executable(cmd) == 1
     end, names)
 
     local fidget = require("fidget")

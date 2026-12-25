@@ -63,5 +63,4 @@ vim.keymap.set({ "n", "v" }, "<leader>cf", function()
 end, { desc = "Format buffer" })
 
 -- ui toggles
-vim.keymap.set("n", "<leader>z", "<cmd>ZenMode<cr>", { desc = "Zen Mode" })
 vim.keymap.set("n", "<leader>cm", "<cmd>Mason<cr>", { desc = "Mason" })

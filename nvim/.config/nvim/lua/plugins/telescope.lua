@@ -14,7 +14,7 @@ local function find_git_root()
     end
 
     -- Find the Git root directory from the current file's path
-    local git_root = vim.fn.systemlist("git -C " .. vim.fn.escape(current_dir, " ") .. " rev-parse --show-toplevel")[1]
+    local git_root = vim.fn.systemlist({ "git", "-C", current_dir, "rev-parse", "--show-toplevel" })[1]
     if vim.v.shell_error ~= 0 then
         print("Not a git repository. Searching on current working directory")
         return cwd
@@ -41,7 +41,7 @@ end
 
 return {
     "nvim-telescope/telescope.nvim",
-    branch = "0.1.x",
+    branch = "master",
     dependencies = {
         "nvim-lua/plenary.nvim",
         {
@@ -77,7 +77,9 @@ return {
 
         local telescope_builtins = require("telescope.builtin")
 
-        telescope.load_extension("fzf")
+        if vim.fn.executable("make") == 1 then
+            telescope.load_extension("fzf")
+        end
         telescope.load_extension("ui-select")
         telescope.load_extension("undo")
 
